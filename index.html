@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área Especial 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+
+    height: 100vh;
+    width: 100vw;
+
+    background-image: url("https://i.pinimg.com/originals/24/5b/fd/245bfd5550975a6faca21bc2a010795f.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    text-align: center;
+    color: white;
+    overflow: hidden;
+
+    transition: background-image 0.8s ease-in-out;
+}
+
+/* LOGIN */
+.container {
+    margin-top: 100px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 220px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* SITE ALEX */
+#nao, #sim {
+    position: absolute;
+}
+
+#sim {
+    background: #00ff88;
+    left: 40%;
+    top: 60%;
+}
+
+#nao {
+    background: #ff4d4d;
+    left: 55%;
+    top: 60%;
+}
+
+/* ESCONDER */
+#siteAlex,
+#finalAlex,
+#siteHeitom {
+    display: none;
+}
+
+/* PAGINA HEITOM */
+#siteHeitom {
+    background: black;
+    width: 100%;
+    height: 100vh;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.mensagem {
+    max-width: 800px;
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+.botoes {
+    margin-top: 40px;
+}
+
+.botoes button {
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+
+    <h1>Login Especial 💖</h1>
+
+    <input type="text" id="user" placeholder="Nome"><br>
+
+    <input type="password" id="pass" placeholder="Senha"><br>
+
+    <button onclick="logar()">Entrar</button>
+
+    <p id="erro" style="color:red;"></p>
+
+</div>
+
+<!-- SITE ALEX -->
+<div id="siteAlex" class="container">
+
+    <h1>Você aceita ficar comigo para sempre? 💖</h1>
+
+    <button id="sim" onclick="aceitou()">Sim ❤️</button>
+
+    <button id="nao" onmouseover="fugir()">Não 😈</button>
+
+</div>
+
+<!-- FINAL ALEX -->
+<h1 id="finalAlex" style="margin-top:100px;">
+    Alex X Davi para sempre 💖
+</h1>
+
+<!-- SITE HEITOM -->
+<div id="siteHeitom">
+
+    <div class="mensagem">
+
+        <h1>🎉 Feliz Aniversário 🎉</h1>
+
+        <p>
+            Meus parabéns amigo, muitos anos de vida.
+            Como seus amigos Davi e Alex, queremos desejar tudo de bom para você.
+            Nós somos o casal Sylveon X Umbreon 💖🖤
+        </p>
+
+        <p>
+            Sabemos que você está fazendo mais um ano de vida e queremos te desejar parabéns.
+            Que Deus te abençoe muito, te proteja e que sua vida seja cheia de felicidade,
+            saúde e momentos incríveis.
+        </p>
+
+        <p>
+            Obrigado por fazer parte das nossas vidas 💕
+        </p>
+
+    </div>
+
+    <div class="botoes">
+
+        <button onclick="window.location.href='https://www.youtube.com/watch?v=ZRFT2lWBJJg&list=RDZRFT2lWBJJg&start_radio=1'">
+            Me Click1 🎵
+        </button>
+
+        <button onclick="window.location.href='https://www.youtube.com/watch?v=zQxeSeJjCyg'">
+            Me Click2 💖
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+const imagens = [
+"https://i.pinimg.com/736x/29/3e/06/293e06e71df20cecf230790c4fd61f9a.jpg",
+"https://i.pinimg.com/736x/e0/32/2d/e0322d4ffbcc25f32cdf27cf845ff89e.jpg",
+"https://i.pinimg.com/1200x/29/47/d2/2947d2b84ddbb37dddf6b5d884f0eee9.jpg",
+"https://i.pinimg.com/736x/36/c9/31/36c9314f25a340c2aa64188d3f9354f2.jpg",
+"https://i.pinimg.com/736x/c2/cc/61/c2cc61e59e1f42518deb8a2c48b979ac.jpg",
+"https://i.pinimg.com/736x/ef/9f/2e/ef9f2e8e4030101aeb16315a8195bfb5.jpg",
+"https://i.pinimg.com/736x/d0/fd/45/d0fd4553695ef890a06bcac86c1def40.jpg"
+];
+
+let i = 0;
+
+/* LOGIN */
+function logar() {
+
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    // LOGIN ALEX
+    if (user === "Alex" && pass === "AlexXDavi") {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("siteAlex").style.display = "block";
+    }
+
+    // LOGIN HEITOM
+    else if (user === "heitom" && pass === "heitom123") {
+
+        document.getElementById("login").style.display = "none";
+
+        document.body.style.backgroundImage = "none";
+
+        document.getElementById("siteHeitom").style.display = "flex";
+    }
+
+    else {
+
+        document.getElementById("erro").innerText =
+        "Nome ou senha errado 😢";
+    }
+}
+
+/* BOTÃO FUGIR */
+function fugir() {
+
+    let btn = document.getElementById("nao");
+
+    let x = Math.random() * (window.innerWidth - 100);
+
+    let y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.left = x + "px";
+
+    btn.style.top = y + "px";
+}
+
+/* ACEITOU */
+function aceitou() {
+
+    document.getElementById("siteAlex").style.display = "none";
+
+    document.getElementById("finalAlex").style.display = "block";
+
+    document.body.style.backgroundImage = `url('${imagens[0]}')`;
+
+    setTimeout(iniciarSlide, 1000);
+}
+
+/* SLIDE */
+function iniciarSlide() {
+
+    setInterval(() => {
+
+        i++;
+
+        if (i >= imagens.length) i = 0;
+
+        document.body.style.backgroundImage =
+        `url('${imagens[i]}')`;
+
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
